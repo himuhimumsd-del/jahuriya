@@ -28,8 +28,7 @@ const APP_SPA_ROUTES = [
   '/app/chats',
   '/app/games',
   '/app/settings',
-  '/app/edit-profile',
-  '/admin'
+  '/app/edit-profile'
 ];
 
 function handleRequest(req, res) {
@@ -39,29 +38,6 @@ function handleRequest(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-
-  // Local Dev API endpoint mirroring Cloudflare Pages Function /api/admin-auth
-  if (reqPath === '/api/admin-auth' && req.method === 'POST') {
-    let body = '';
-    req.on('data', (chunk) => { body += chunk; });
-    req.on('end', () => {
-      try {
-        const parsed = JSON.parse(body || '{}');
-        const expected = process.env.ADMIN_PASSCODE || 'admin2026';
-        if (parsed.passcode && parsed.passcode.trim() === expected) {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true }));
-        } else {
-          res.writeHead(401, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: false, error: 'Invalid security passcode.' }));
-        }
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: false, error: 'Bad request' }));
-      }
-    });
-    return;
-  }
 
   // Service Worker Header
   if (reqPath === '/sw.js') {

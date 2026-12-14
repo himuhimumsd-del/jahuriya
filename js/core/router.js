@@ -12,14 +12,6 @@ const ROUTE_PATH_MAP = {
   'edit-profile': '/app/settings/',
   'register': '/register/',
   'profile-setup': '/profile-setup/',
-  'admin-dashboard': '/admin/',
-  'admin-users': '/admin/',
-  'admin-appeals': '/admin/',
-  'admin-games': '/admin/',
-  'admin-reports': '/admin/',
-  'admin-devices': '/admin/',
-  'admin-settings': '/admin/',
-  'admin-activity': '/admin/',
   'banned': '/banned/',
   'appeal-submitted': '/appeal-submitted/'
 };
@@ -59,7 +51,6 @@ window.addEventListener('popstate', (e) => {
     else if (path.startsWith('/app/games')) matched = 'games';
     else if (path.startsWith('/app/settings')) matched = 'settings';
     else if (path.startsWith('/register')) matched = 'register';
-    else if (path.startsWith('/admin')) matched = 'admin-dashboard';
     navigateTo(matched, {}, false);
   }
 });
@@ -76,90 +67,6 @@ function enterUserDemo() {
     navigateTo('explore');
   }
 }
-
-function enterAdminDemo() {
-  if (sessionStorage.getItem('jahuriya_admin_session') === 'true') {
-    navigateTo('admin-dashboard');
-  } else {
-    openAdminPasscodeModal(() => navigateTo('admin-dashboard'));
-  }
-}
-
-function openAdminPasscodeModal(onSuccess) {
-  if (typeof openModal !== 'function') return;
-  openModal(`
-        <div class="space-y-4 text-center">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-ruby flex items-center justify-center text-white shadow-ruby">
-            <i data-lucide="shield-alert" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-ivory">Restricted Administrator Area</h3>
-            <p class="text-xs text-muted mt-1">Please enter the master security passcode to access the Jahuriya Control Console.</p>
-          </div>
-
-          <form onsubmit="handleAdminPasscodeSubmit(event)" class="space-y-3 pt-2">
-            <input type="password" id="admin-security-pin" placeholder="Enter Master Admin Key" required autofocus
-              class="w-full bg-surface-secondary border border-surface-border rounded-xl px-4 py-2.5 text-sm text-ivory text-center tracking-widest focus:outline-none focus:border-ruby transition">
-            
-            <div class="flex gap-2">
-              <button type="button" onclick="closeModal(); navigateTo('welcome');" class="flex-1 py-2.5 rounded-xl bg-surface-secondary text-muted text-xs hover:text-ivory transition">
-                Cancel
-              </button>
-              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-ruby text-white font-semibold text-xs shadow-ruby hover:opacity-95 transition">
-                Unlock Console
-              </button>
-            </div>
-          </form>
-        </div>
-      `);
-  if (window.lucide) lucide.createIcons();
-}
-
-window.handleAdminPasscodeSubmit = async function (e) {
-  if (e && e.preventDefault) e.preventDefault();
-  const input = document.getElementById('admin-security-pin');
-  if (!input) return;
-  const pin = input.value.trim();
-  if (!pin) return;
-
-  const submitBtn = e && e.target ? e.target.querySelector('button[type="submit"]') : null;
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Verifying...';
-  }
-
-  try {
-    const res = await fetch('/api/admin-auth', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ passcode: pin })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.ok) {
-      sessionStorage.setItem('jahuriya_admin_session', 'true');
-      closeModal();
-      showToast("Administrator access granted.", "success");
-      renderCurrentRoute();
-      return;
-    }
-    showToast(data.error || "Access Denied: Invalid security passcode.", "error");
-  } catch (err) {
-    showToast("Admin verification requires live server (/api/admin-auth).", "error");
-  } finally {
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Unlock Console';
-    }
-    input.value = '';
-    input.focus();
-  }
-};
-
-window.handleAdminLogout = function () {
-  sessionStorage.removeItem('jahuriya_admin_session');
-  showToast("Administrator signed out.", "info");
-  navigateTo('welcome');
-};
 
 function toggleHideSocial() {
   state.hiddenSocialMode = !state.hiddenSocialMode;
@@ -245,14 +152,6 @@ function renderCurrentRoute() {
     return;
   }
 
-  // Security guard for all administrative routes
-  if (currentRoute.startsWith('admin-')) {
-    if (sessionStorage.getItem('jahuriya_admin_session') !== 'true') {
-      openAdminPasscodeModal(() => renderCurrentRoute());
-      return;
-    }
-  }
-
   switch (currentRoute) {
     case 'welcome':
       renderWelcomeScreen(root);
@@ -292,32 +191,6 @@ function renderCurrentRoute() {
       break;
     case 'appeal-submitted':
       renderAppealSubmittedScreen(root);
-      break;
-
-    // ADMIN ROUTES
-    case 'admin-dashboard':
-      renderAdminShell(root, renderAdminDashboardView);
-      break;
-    case 'admin-users':
-      renderAdminShell(root, renderAdminUsersView);
-      break;
-    case 'admin-appeals':
-      renderAdminShell(root, renderAdminAppealsView);
-      break;
-    case 'admin-games':
-      renderAdminShell(root, renderAdminGamesView);
-      break;
-    case 'admin-reports':
-      renderAdminShell(root, renderAdminReportsView);
-      break;
-    case 'admin-devices':
-      renderAdminShell(root, renderAdminDevicesView);
-      break;
-    case 'admin-settings':
-      renderAdminShell(root, renderAdminSettingsView);
-      break;
-    case 'admin-activity':
-      renderAdminShell(root, renderAdminActivityView);
       break;
 
     default:

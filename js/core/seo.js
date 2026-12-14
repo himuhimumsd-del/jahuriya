@@ -115,13 +115,6 @@
       path: '/register/',
       robots: 'noindex, nofollow',
       isPublic: false
-    },
-    'admin-dashboard': {
-      title: 'Admin Control Center – Jahuriya',
-      description: 'Internal telemetry and content moderation.',
-      path: '/admin/',
-      robots: 'noindex, nofollow, noarchive',
-      isPublic: false
     }
   };
 

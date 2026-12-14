@@ -55,7 +55,6 @@ async function initApp() {
     else if (path.startsWith('/app/games')) currentRoute = 'games';
     else if (path.startsWith('/app/settings')) currentRoute = 'settings';
     else if (path.startsWith('/register')) currentRoute = 'register';
-    else if (path.startsWith('/admin')) currentRoute = 'admin-dashboard';
     else currentRoute = 'welcome';
 
     // Restore Supabase auth session ID if active (including Magic Link / Confirm Link redirects)
