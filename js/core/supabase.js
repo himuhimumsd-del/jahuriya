@@ -252,7 +252,7 @@
     if (!client) return { ok: false, error: 'Database connection unavailable.' };
     try {
       const redirectTarget = (typeof window !== 'undefined' && window.location && window.location.origin)
-        ? window.location.origin + '/app/explore/'
+        ? window.location.origin + '/'
         : undefined;
       const { error } = await client.auth.signInWithOtp({
         email: email.trim(),
