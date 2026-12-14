@@ -1,0 +1,16 @@
+{
+  "name": "Jahuriya",
+  "short_name": "Jahuriya",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFCFF",
+  "theme_color": "#680256",
+  "description": "18+ Discerning Adult Social Discovery & Private Connections in India",
+  "icons": [
+    {
+      "src": "assets/icons/icon-verified.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

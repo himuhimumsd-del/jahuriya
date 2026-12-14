@@ -1,0 +1,76 @@
+/* Jahuriya welcome page: starter tokens and asset rules.
+   Merge into the existing stylesheet after Antigravity inspects the project. */
+:root {
+  --jah-primary: #8B0058;
+  --jah-accent: #F04E23;
+  --jah-burgundy: #280A1C;
+  --jah-cream: #F5F0E8;
+  --jah-blush: #FCE8F0;
+  --jah-card: rgba(255,255,255,.68);
+  --jah-glass-border: rgba(255,255,255,.82);
+  --jah-shadow: 0 14px 42px rgba(139,0,88,.13);
+  --jah-radius-xl: 26px;
+  --jah-font-display: "Playfair Display", Georgia, serif;
+  --jah-font-ui: "Poppins", system-ui, sans-serif;
+}
+
+.jahuriya-welcome {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--jah-burgundy);
+  background: var(--jah-cream) url("../assets/backgrounds/jahuriya-page-background.svg") center top / 100% 100% no-repeat;
+  font-family: var(--jah-font-ui);
+}
+
+.jahuriya-welcome .glass-panel {
+  background: var(--jah-card);
+  border: 1px solid var(--jah-glass-border);
+  box-shadow: var(--jah-shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-radius: var(--jah-radius-xl);
+}
+
+/* Optional warm halo behind the transparent character artwork. */
+.jahuriya-welcome .hero-art-wrap {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  margin-inline: auto;
+}
+.jahuriya-welcome .hero-art-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 82%;
+  aspect-ratio: 1;
+  left: 9%;
+  top: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,190,178,.58), rgba(255,215,231,.22) 58%, transparent 72%);
+  filter: blur(12px);
+}
+.jahuriya-welcome .hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  /* Softly blends the extracted bottom edge into the page. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jahuriya-welcome .hero-art { animation: jahuriya-float 6s ease-in-out infinite; }
+  @keyframes jahuriya-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+}
+
+@media (max-width: 480px) {
+  .jahuriya-welcome { background-size: 100% 100%; }
+  .jahuriya-welcome .glass-panel { border-radius: 22px; }
+  .jahuriya-welcome .hero-art-wrap { width: 100%; max-width: 390px; }
+}

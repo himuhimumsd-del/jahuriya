@@ -1,0 +1,30 @@
+# robots.txt for Jahuriya (18+ Social Discovery Platform)
+# Production Host: https://jahuriya.com
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /css/
+Allow: /js/
+Allow: /about/
+Allow: /features/
+Allow: /how-it-works/
+Allow: /safety/
+Allow: /privacy-policy/
+Allow: /terms-and-conditions/
+Allow: /community-guidelines/
+Allow: /contact/
+Allow: /blog/
+
+# Disallow private user routes, internal dashboard, and sensitive operations
+Disallow: /app/
+Disallow: /admin/
+Disallow: /register/
+Disallow: /login/
+Disallow: /profile-setup/
+Disallow: /banned/
+Disallow: /appeal-submitted/
+
+# XML Sitemap
+Sitemap: https://jahuriya.com/sitemap.xml
+

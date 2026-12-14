@@ -1,0 +1,105 @@
+/**
+ * VYRA Application Entrypoint & Lifecycle Initializer
+ */
+window.bindRealtimeChatListener = function() {
+  if (!window.JahuriyaDB || !window.state || !state.currentUser || !state.currentUser.id) return;
+  window.JahuriyaDB.subscribeToLiveMessages(state.currentUser.id, function(newMsg) {
+    if (!newMsg || !newMsg.sender_id) return;
+    let chat = state.chats.find(c => c.userId === newMsg.sender_id);
+    if (!chat) {
+      chat = { userId: newMsg.sender_id, unreadCount: 0, messages: [] };
+      state.chats.unshift(chat);
+    }
+    const msgId = newMsg.id || ('m_' + Date.now());
+    if (chat.messages.some(m => m.id === msgId)) return;
+
+    chat.messages.push({
+      id: msgId,
+      sender: newMsg.sender_id,
+      text: newMsg.text,
+      time: new Date(newMsg.created_at || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    if (chat.messages.length > 200) {
+      chat.messages = chat.messages.slice(-200);
+    }
+
+    if (window.currentRoute === 'chat' && window.routeParams && window.routeParams.id === newMsg.sender_id) {
+      saveState();
+      const container = document.getElementById('app-root');
+      if (container && typeof renderChatRoomScreen === 'function') {
+        renderChatRoomScreen(container, newMsg.sender_id);
+        if (window.lucide) lucide.createIcons();
+      }
+    } else {
+      chat.unreadCount = (chat.unreadCount || 0) + 1;
+      saveState();
+      if (window.currentRoute === 'chats') {
+        const container = document.getElementById('app-root');
+        if (container && typeof renderChatsInboxScreen === 'function') {
+          renderChatsInboxScreen(container);
+          if (window.lucide) lucide.createIcons();
+        }
+      } else if (typeof showToast === 'function') {
+        showToast('New message received!', 'info');
+      }
+    }
+  });
+};
+
+async function initApp() {
+  try {
+    // Detect route from current pathname
+    const path = window.location.pathname.replace(/\/$/, '') || '/';
+    if (path.startsWith('/app/explore')) currentRoute = 'explore';
+    else if (path.startsWith('/app/chats')) currentRoute = 'chats';
+    else if (path.startsWith('/app/games')) currentRoute = 'games';
+    else if (path.startsWith('/app/settings')) currentRoute = 'settings';
+    else if (path.startsWith('/register')) currentRoute = 'register';
+    else if (path.startsWith('/admin')) currentRoute = 'admin-dashboard';
+    else currentRoute = 'welcome';
+
+    // Restore Supabase auth session ID if active (including Magic Link / Confirm Link redirects)
+    const hasAuthCallback = window.location.hash.includes('access_token=') || window.location.search.includes('code=');
+    if (window.JahuriyaDB && typeof window.JahuriyaDB.getSession === 'function') {
+      const session = await window.JahuriyaDB.getSession();
+      if (session && session.user && window.state && state.currentUser) {
+        state.currentUser.id = session.user.id;
+        if (session.user.email) state.currentUser.email = session.user.email;
+
+        if (hasAuthCallback) {
+          let hasProfile = false;
+          if (typeof window.JahuriyaDB.fetchUserProfile === 'function') {
+            const remoteProfile = await window.JahuriyaDB.fetchUserProfile(session.user.id);
+            if (remoteProfile && remoteProfile.name && remoteProfile.name !== 'Alex Mercer' && remoteProfile.name !== 'Jahuriya Member') {
+              state.currentUser.name = remoteProfile.name;
+              if (remoteProfile.bio) state.currentUser.bio = remoteProfile.bio;
+              if (remoteProfile.city) state.currentUser.city = remoteProfile.city;
+              if (remoteProfile.avatar) state.currentUser.avatar = remoteProfile.avatar;
+              state.currentUser.profileCompleted = true;
+              hasProfile = true;
+            }
+          }
+          currentRoute = hasProfile ? 'explore' : 'profile-setup';
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', hasProfile ? '/app/explore/' : '/profile-setup/');
+          }
+          if (typeof showToast === 'function') {
+            showToast(hasProfile ? 'Email verified! Welcome to Jahuriya.' : 'Email verified! Complete your profile.', 'success');
+          }
+        }
+        saveState();
+      }
+    }
+
+    renderCurrentRoute();
+    window.bindRealtimeChatListener();
+  } catch (err) {
+    console.error("Initialization error:", err);
+  }
+}
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }

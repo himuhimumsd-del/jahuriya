@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FCE8F0"/><stop offset="0.48" stop-color="#FFF9FB"/><stop offset="1" stop-color="#F8EAF1"/></linearGradient>
+  <radialGradient id="pinkGlow"><stop offset="0" stop-color="#F28AC3" stop-opacity=".76"/><stop offset="1" stop-color="#F28AC3" stop-opacity="0"/></radialGradient>
+  <radialGradient id="orangeGlow"><stop offset="0" stop-color="#FFB18D" stop-opacity=".72"/><stop offset="1" stop-color="#FFB18D" stop-opacity="0"/></radialGradient>
+  <linearGradient id="topWave" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#F5A6C7"/><stop offset=".52" stop-color="#EE83C5"/><stop offset="1" stop-color="#F5B2D1"/></linearGradient>
+  <linearGradient id="bottomWave" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#A90068"/><stop offset=".52" stop-color="#7F005D"/><stop offset="1" stop-color="#3A082B"/></linearGradient>
+  <linearGradient id="bottomWave2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7C9DE"/><stop offset=".55" stop-color="#F3B8D8"/><stop offset="1" stop-color="#F7D4E3"/></linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="70"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="url(#base)"/>
+<ellipse cx="165" cy="130" rx="360" ry="330" fill="url(#orangeGlow)" filter="url(#blur)"/>
+<ellipse cx="720" cy="250" rx="500" ry="330" fill="url(#pinkGlow)" filter="url(#blur)"/>
+<ellipse cx="1000" cy="1050" rx="360" ry="510" fill="url(#pinkGlow)" filter="url(#blur)" opacity=".42"/>
+<path d="M0 0H1080V245C986 253 929 282 836 273C722 262 678 322 566 310C450 299 415 236 294 248C172 260 106 294 0 385Z" fill="url(#topWave)" opacity=".67"/>
+<path d="M0 275C113 255 177 189 292 198C411 207 454 270 564 257C685 243 725 194 840 206C933 215 986 188 1080 175V0H0Z" fill="#F9C7DC" opacity=".26"/>
+<path d="M0 1665C166 1626 259 1694 407 1683C553 1672 623 1617 782 1634C920 1648 990 1610 1080 1582V1920H0Z" fill="url(#bottomWave2)"/>
+<path d="M0 1740C151 1700 236 1758 375 1755C544 1752 621 1687 775 1709C906 1728 993 1677 1080 1660V1920H0Z" fill="url(#bottomWave)"/>
+<path d="M0 1812C145 1760 269 1827 414 1824C580 1820 681 1750 820 1778C926 1799 1010 1764 1080 1738V1920H0Z" fill="#5E0847" opacity=".72"/>
+<g fill="#FFF" opacity=".75"><path d="M62 62l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/><path d="M968 256l4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/><path d="M912 1190l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g>
+</svg>

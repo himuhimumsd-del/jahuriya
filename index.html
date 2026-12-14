@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jahuriya – Discover Genuine Connections &amp; Meet New People</title>
+  <meta name="description" content="Discover Jahuriya, an 18+ social discovery platform designed to help adults connect, meet new people and enjoy interactive experiences in a safe and respectful environment.">
+  <link rel="canonical" href="https://jahuriya.com/">
+  <script>
+    if (window.location.protocol !== 'file:') {
+      const b = document.createElement('base');
+      b.href = '/';
+      document.head.appendChild(b);
+    }
+  </script>
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#680256">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jahuriya">
+  <meta property="og:title" content="Jahuriya – Discover Genuine Connections &amp; Meet New People">
+  <meta property="og:description" content="Discover Jahuriya, an 18+ social discovery platform designed to help adults connect, meet new people and enjoy interactive experiences in a safe and respectful environment.">
+  <meta property="og:url" content="https://jahuriya.com/">
+  <meta property="og:image" content="https://jahuriya.com/assets/images/welcome/Jahuriya%20Heart%20Logo%20with%20Tagline.png">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jahuriya – Discover Genuine Connections &amp; Meet New People">
+  <meta name="twitter:description" content="Discover Jahuriya, an 18+ social discovery platform designed to help adults connect, meet new people and enjoy interactive experiences in a safe and respectful environment.">
+  <meta name="twitter:image" content="https://jahuriya.com/assets/images/welcome/Jahuriya%20Heart%20Logo%20with%20Tagline.png">
+
+  <!-- Google Fonts: Streamlined High-Performance Weights -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons for Arcade & 3D Games -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Progressive Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#680256">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- GreenSock GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Three.js 3D WebGL Library for 3D Ludo Royal & 3D Cyber Runner -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#FFFCFF',
+            surface: {
+              DEFAULT: '#FFFFFF',
+              secondary: '#F8F2F8',
+              elevated: '#FFFFFF',
+              border: '#E7DCE6'
+            },
+            ruby: {
+              deep: '#510143',
+              DEFAULT: '#680256',
+              vivid: '#680256',
+              glow: 'rgba(104, 2, 86, 0.15)'
+            },
+            ivory: '#29212A',
+            muted: '#766876',
+            vyra: {
+              primary: '#680256',
+              'primary-hover': '#510143',
+              orchid: '#A064A0',
+              selected: '#F0E2EF',
+              'surface-lilac': '#F8F2F8',
+              'surface-blush': '#F6E5EF',
+              page: '#FFFCFF',
+              surface: '#FFFFFF',
+              border: '#E7DCE6',
+              text: '#29212A',
+              'text-secondary': '#766876',
+              disabled: '#B7ABB6',
+              success: '#16794B',
+              'success-bg': '#EAF7F0',
+              warning: '#8A5A00',
+              'warning-bg': '#FFF4D8',
+              danger: '#B42345',
+              'danger-bg': '#FDECEF',
+              info: '#315F9E',
+              'info-bg': '#EAF2FF'
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            'ruby': '0 6px 20px -2px rgba(104, 2, 86, 0.20)',
+            'ruby-sm': '0 2px 8px -1px rgba(104, 2, 86, 0.15)',
+            'card': '0 4px 20px -2px rgba(41, 33, 42, 0.05), 0 1px 3px rgba(41, 33, 42, 0.05)',
+            'surface': '0 10px 30px rgba(41, 33, 42, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Modular Design System Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JSON-LD Structured Data: WebSite & Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://jahuriya.com/#website",
+        "url": "https://jahuriya.com/",
+        "name": "Jahuriya",
+        "description": "18+ Social Discovery and Interactive Entertainment Platform",
+        "publisher": {
+          "@id": "https://jahuriya.com/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://jahuriya.com/#organization",
+        "name": "Jahuriya",
+        "url": "https://jahuriya.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jahuriya.com/assets/images/welcome/Jahuriya%20Heart%20Logo%20with%20Tagline.png",
+          "caption": "Jahuriya Logo"
+        },
+        "sameAs": []
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://jahuriya.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Jahuriya?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jahuriya is an 18+ social discovery platform in India designed to help adults meet genuine people nearby, enjoy casual interactive mini-games, and chat with complete privacy and discretion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Jahuriya strictly for adults (18+)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Jahuriya is exclusively for individuals who are 18 years of age or older. We enforce strict age verification guidelines and community safety standards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does proximity matching protect my privacy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jahuriya computes distance perimeters (from 500m to 25km) using mathematical location jitter. Your exact GPS coordinates or live address are never published on a map or shared with other members."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Stealth / Hide feature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our Hide feature allows members to instantly conceal social discovery and dating profiles, transforming the app into an innocent mini-games arcade. A secret double-tap gesture anywhere on screen restores your social mode."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-charcoal h-screen h-[100dvh] text-ivory antialiased selection:bg-ruby selection:text-white flex flex-col overflow-hidden">
+
+  <!-- Hidden SVG Filter for Real Pixel Liquid Glass Refraction -->
+  <svg style="display: none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="3" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="28" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" style="z-index: 9999;" class="fixed bottom-20 sm:bottom-6 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main View Router Container (Pre-rendered with 100% Crawlable Semantic HTML) -->
+  <main id="app-root" class="flex-1 min-h-0 flex flex-col relative w-full overflow-y-auto overflow-x-hidden overscroll-y-contain">
+    <!-- Landing Hero Container (Full Viewport Fit on Mobile 100dvh) -->
+    <div class="relative w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] flex flex-col justify-between shrink-0 overflow-hidden selection:bg-[#680256] selection:text-white bg-[#FFFCFF]">
+      
+      <!-- Top Atmospheric Cloud Shader (High-Visibility Billow Cloud Canopy) -->
+      <div class="absolute top-0 inset-x-0 w-full h-[38vh] sm:h-[44vh] pointer-events-none z-10 overflow-hidden" style="-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);">
+        <canvas id="cloud-shader-canvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <!-- Multi-layered Ambient Light & Atmospheric Mesh -->
+      <div class="absolute -top-40 -left-40 w-[550px] h-[550px] bg-[#F6E5EF]/60 rounded-full blur-[110px] pointer-events-none z-0"></div>
+      <div class="absolute top-16 -right-36 w-[520px] h-[520px] bg-[#F0E2EF]/65 rounded-full blur-[110px] pointer-events-none z-0"></div>
+      
+      <!-- Subtle Decorative Grid Lines -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#68025608_1px,transparent_1px),linear-gradient(to_bottom,#68025608_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none z-0"></div>
+
+      <!-- Top Translucent Floating Header -->
+      <header class="w-full max-w-md mx-auto px-4 pt-2.5 sm:pt-3.5 pb-1 z-40 relative">
+        <div class="landing-glass-header rounded-full py-2 px-4 flex items-center justify-between shadow-[0_4px_20px_rgba(104,2,86,0.06)]">
+          <a href="/" class="flex items-center gap-2 cursor-pointer select-none" title="Jahuriya Homepage">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#FFF0F6] to-[#F7D4E8] flex items-center justify-center p-1 border border-[#F3C4E0] shadow-sm">
+              <svg viewBox="0 0 24 24" class="w-full h-full fill-[#8B0058]" stroke="none">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <span class="font-serif font-black text-lg tracking-tight text-[#29212A]">Jahuriya</span>
+          </a>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleWelcomeNotifications()" class="relative w-8 h-8 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-[#680256] transition shadow-sm border border-white/80 active:scale-95" aria-label="Notifications" title="Notifications">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#E11D48] ring-2 ring-white animate-pulse"></span>
+            </button>
+            <button onclick="toggleWelcomeDrawer()" class="w-8 h-8 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-[#29212A] transition shadow-sm border border-white/80 active:scale-95" aria-label="Navigation Menu" title="Menu">
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Accessible Hamburger Drawer Menu -->
+        <nav id="welcome-drawer" class="hidden absolute top-14 right-4 w-64 bg-surface/95 backdrop-blur-xl border border-surface-border rounded-2xl p-2.5 shadow-2xl z-50 transition-all" aria-label="Quick Navigation">
+          <a href="/features/" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-secondary text-xs font-semibold text-ivory flex items-center gap-2.5 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-ruby"></i>
+            <span>Platform Features</span>
+          </a>
+          <a href="/how-it-works/" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-secondary text-xs font-semibold text-ivory flex items-center gap-2.5 transition">
+            <i data-lucide="help-circle" class="w-4 h-4 text-ruby"></i>
+            <span>How It Works</span>
+          </a>
+          <a href="/safety/" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-secondary text-xs font-semibold text-ivory flex items-center gap-2.5 transition">
+            <i data-lucide="shield-check" class="w-4 h-4 text-ruby"></i>
+            <span>Safety Centre</span>
+          </a>
+          <a href="/about/" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-secondary text-xs font-semibold text-ivory flex items-center gap-2.5 transition">
+            <i data-lucide="info" class="w-4 h-4 text-ruby"></i>
+            <span>About Us</span>
+          </a>
+          <div class="h-px bg-surface-border my-1.5"></div>
+          <a href="/terms-and-conditions/" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-secondary text-xs font-semibold text-ivory flex items-center gap-2.5 transition">
+            <i data-lucide="file-text" class="w-4 h-4 text-ruby"></i>
+            <span>Terms of Service</span>
+          </a>
+          <a href="/privacy-policy/" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-secondary text-xs font-semibold text-ivory flex items-center gap-2.5 transition">
+            <i data-lucide="lock" class="w-4 h-4 text-ruby"></i>
+            <span>Privacy Policy</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- Center Hero Section -->
+      <section class="w-full max-w-md mx-auto px-4 pt-0.5 pb-1 sm:pb-2 text-center flex flex-col items-center z-30 relative my-auto" aria-labelledby="main-heading">
+        
+        <!-- Official Jahuriya Standout Logo -->
+        <div class="landing-brand-logo w-full max-w-[290px] xs:max-w-[325px] sm:max-w-[420px] md:max-w-[460px] mx-auto mt-0 mb-1.5 sm:mb-2.5 flex flex-col items-center justify-center select-none">
+          <img 
+            src="assets/images/welcome/jahuriya-logo-tagline.png" 
+            onerror="if (this.src.indexOf('jahuriya-logo-tagline.png') !== -1) { this.src = 'assets/images/welcome/Jahuriya%20Heart%20Logo%20with%20Tagline.png'; }"
+            alt="Jahuriya — Chalo Kuchh Baat Karte Hien... ♡" 
+            width="420"
+            height="126"
+            class="w-full h-auto object-contain drop-shadow-[0_10px_35px_rgba(104,2,86,0.20)]"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+        <!-- Semantic Main H1 (100% Accessible to Search Engines & Screen Readers via sr-only) -->
+        <h1 id="main-heading" class="sr-only">
+          Discover Genuine Connections and Meet New People on Jahuriya
+        </h1>
+
+        <!-- 3 Translucent Glowing Feature Cards -->
+        <div class="flex items-center justify-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2 w-full max-w-md mx-auto">
+          <a href="/safety/" class="landing-glowing-chip flex-1 py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-2xl flex items-center justify-center gap-1 hover:border-[#680256]/40 transition">
+            <img src="assets/icons/icon-verified.svg" width="14" height="14" class="w-3.5 h-3.5 shrink-0" alt="18+ Verified Icon">
+            <span class="text-[10px] sm:text-[11px] font-bold text-[#29212A] whitespace-nowrap">18+ Verified</span>
+          </a>
+          <a href="/safety/" class="landing-glowing-chip flex-1 py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-2xl flex items-center justify-center gap-1 hover:border-[#680256]/40 transition">
+            <img src="assets/icons/icon-lock.svg" width="14" height="14" class="w-3.5 h-3.5 shrink-0" alt="Safe & Discreet Icon">
+            <span class="text-[10px] sm:text-[11px] font-bold text-[#29212A] whitespace-nowrap">Safe &amp; Discreet</span>
+          </a>
+          <a href="/features/" class="landing-glowing-chip flex-1 py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-2xl flex items-center justify-center gap-1 hover:border-[#680256]/40 transition">
+            <img src="assets/icons/icon-games.svg" width="14" height="14" class="w-3.5 h-3.5 shrink-0" alt="Mini Games Icon">
+            <span class="text-[10px] sm:text-[11px] font-bold text-[#29212A] whitespace-nowrap">Mini Games</span>
+          </a>
+        </div>
+
+        <!-- Hero Artwork Illustration -->
+        <div class="relative w-full max-w-[305px] xs:max-w-[335px] sm:max-w-[380px] mx-auto mt-0 mb-0 translate-y-1 sm:translate-y-1.5 flex items-center justify-center select-none z-10">
+          <div class="absolute inset-x-8 bottom-3 h-20 bg-gradient-to-t from-[#F8DCEB] to-transparent rounded-full blur-xl pointer-events-none -z-10"></div>
+          <div class="absolute bottom-0 inset-x-8 h-4 bg-gradient-to-t from-black/35 via-black/15 to-transparent blur-[4px] pointer-events-none rounded-full z-20"></div>
+
+          <img 
+            src="assets/illustrations/jahuriya-hero-illustration.png" 
+            alt="Jahuriya adult social discovery community characters" 
+            width="380"
+            height="220"
+            class="w-full h-auto object-contain max-h-[160px] xs:max-h-[185px] sm:max-h-[220px] drop-shadow-[0_12px_16px_rgba(40,10,35,0.30)] drop-shadow-[0_4px_8px_rgba(104,2,86,0.22)]"
+            loading="eager"
+          />
+          <img src="assets/decorations/heart-outline.svg" width="24" height="24" class="absolute right-1 top-10 w-6 h-6 animate-pulse pointer-events-none opacity-85" alt="" aria-hidden="true" />
+        </div>
+
+        <!-- Call-to-Action Buttons -->
+        <div class="w-full max-w-md mx-auto space-y-1.5 sm:space-y-2 z-30 relative px-1 mt-0">
+          <!-- Primary CTA Button -->
+          <button onclick="navigateTo('register')" class="landing-cta-primary w-full py-2.5 sm:py-3 px-4 sm:px-5 rounded-full text-white font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer group active:scale-[0.98] shadow-[0_6px_22px_rgba(126,0,84,0.35)]">
+            <div class="flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4 text-white/95"></i>
+              <span class="tracking-wide">Create 18+ Account</span>
+            </div>
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white text-[#7E0054] flex items-center justify-center font-black shadow-sm group-hover:translate-x-1 transition-transform">
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            </span>
+          </button>
+
+          <!-- Secondary Glass Pill: Member Sign-in -->
+          <button onclick="openLoginScreen()" class="landing-glowing-chip w-full py-2 sm:py-2.5 px-4 rounded-full text-[#29212A] hover:text-[#680256] font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98]">
+            <i data-lucide="log-in" class="w-3.5 h-3.5 text-[#7E0054]"></i>
+            <span>Already a Member? Sign In</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom Atmospheric Shadows & Moving Crowd Canvas -->
+      <div class="absolute bottom-0 inset-x-0 h-[44vh] sm:h-[48vh] bg-gradient-to-t from-[#09020C] via-[#16061B] via-[#2A0930]/90 to-transparent pointer-events-none z-[6]"></div>
+      <canvas id="crowd-canvas" class="absolute bottom-0 inset-x-0 w-full h-[45vh] sm:h-[50vh] pointer-events-none z-[12]"></canvas>
+      <div class="absolute bottom-0 inset-x-0 h-[20vh] sm:h-[24vh] bg-gradient-to-t from-[#09020C] via-[#09020C]/95 via-[#120417]/65 to-transparent pointer-events-none z-[14]"></div>
+
+      <!-- Honest Adult Trust Footer -->
+      <footer class="w-full max-w-md mx-auto px-4 pb-2.5 sm:pb-5 flex flex-col items-center gap-1.5 sm:gap-2 text-center z-30 relative pointer-events-auto">
+        <div class="flex items-center justify-center gap-3 my-0.5">
+          <div class="px-3.5 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center gap-2 text-white shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_8px_#10B981] animate-pulse"></span>
+            <span class="text-xs font-semibold tracking-wide">Adult Verified Community</span>
+            <span class="text-white/40">•</span>
+            <span class="text-[11px] text-[#F9D6EE]/90 font-medium">Strict 18+ Privacy</span>
+          </div>
+        </div>
+
+        <div class="text-[10px] sm:text-[11px] text-white/80 font-medium flex items-center justify-center gap-1.5 text-center px-2 select-none drop-shadow-sm">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#E88EBA] shrink-0"></i>
+          <span>By entering, you confirm you are at least 18 years of age.</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Crawlable Content Sections (Accessible to Search Engines & Screen Readers) -->
+    <section class="bg-gradient-to-b from-[#FFFDFE] to-white border-t border-[#E7DCE6] text-[#29212A] py-12 px-4 z-30 relative shrink-0">
+      <div class="max-w-3xl mx-auto space-y-10">
+        
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#680256] mb-3">Why Choose Jahuriya for Social Discovery?</h2>
+          <p class="text-sm text-[#766876] leading-relaxed">
+            Jahuriya is designed for discerning adults in India seeking meaningful social discovery in a private, respectful environment. Unlike conventional dating apps that expose user coordinates and clutter screens with spam, Jahuriya provides privacy-preserving proximity discovery, mutual consent protocols, and instant stealth privacy.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="luxury-glass-card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#680256] to-[#A064A0] text-white flex items-center justify-center shrink-0 shadow-md">
+                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-[#29212A]">Interactive Mini-Games &amp; Icebreakers</h3>
+            </div>
+            <p class="text-xs text-[#766876] leading-relaxed">
+              Break the ice effortlessly with real-time multiplayer 3D Ludo Royal, Cyber Runner, and smart conversation starters that make connecting fun and natural.
+            </p>
+          </div>
+
+          <div class="luxury-glass-card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#680256] to-[#A064A0] text-white flex items-center justify-center shrink-0 shadow-md">
+                <i data-lucide="shield" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-[#29212A]">Stealth Concealment with Double-Tap Restore</h3>
+            </div>
+            <p class="text-xs text-[#766876] leading-relaxed">
+              Enjoy your privacy in public. Tap Hide to transform the interface into a casual arcade game. A secret double-tap gesture anywhere restores social discovery.
+            </p>
+          </div>
+        </div>
+
+        <!-- Frequently Asked Questions Accordion -->
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#680256] mb-4">Frequently Asked Questions</h2>
+          <div class="space-y-3 text-xs">
+            <details class="luxury-glass-faq">
+              <summary class="font-bold text-[#29212A]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="help-circle" class="w-4 h-4 text-ruby shrink-0"></i>
+                  What is Jahuriya?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-200"></i>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-white/60">
+                <p class="text-[#766876] leading-relaxed">
+                  Jahuriya is an 18+ social discovery platform in India designed to help adults connect, meet new people, and enjoy interactive social games in a safe, discreet environment.
+                </p>
+              </div>
+            </details>
+
+            <details class="luxury-glass-faq">
+              <summary class="font-bold text-[#29212A]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-ruby shrink-0"></i>
+                  Is Jahuriya strictly for adults (18+)?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-200"></i>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-white/60">
+                <p class="text-[#766876] leading-relaxed">
+                  Yes. All members must confirm they are at least 18 years old. We operate a zero-tolerance policy against underage participation.
+                </p>
+              </div>
+            </details>
+
+            <details class="luxury-glass-faq">
+              <summary class="font-bold text-[#29212A]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-ruby shrink-0"></i>
+                  How does proximity matching protect my location?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-200"></i>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-white/60">
+                <p class="text-[#766876] leading-relaxed">
+                  Jahuriya calculates distances using mathematical location jitter. Your exact street address or live map pin is never displayed to any member.
+                </p>
+              </div>
+            </details>
+
+            <details class="luxury-glass-faq">
+              <summary class="font-bold text-[#29212A]">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="eye-off" class="w-4 h-4 text-ruby shrink-0"></i>
+                  What is the Stealth / Hide feature?
+                </span>
+                <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-200"></i>
+              </summary>
+              <div class="px-5 pb-4 pt-1 border-t border-white/60">
+                <p class="text-[#766876] leading-relaxed">
+                  Tapping Hide immediately conceals all social discovery views and displays the mini-games screen. Double-tapping anywhere on the screen seamlessly restores social mode without any giveaway buttons.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Public Informational Links Directory -->
+        <div class="pt-6 border-t border-[#E7DCE6]">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-[#680256] mb-3">Explore Jahuriya Public Resources</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="/about/" onclick="event.preventDefault(); openPublicInfoModal('about');" class="luxury-glass-pill">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+              <span>About Us</span>
+            </a>
+            <a href="/features/" onclick="event.preventDefault(); openPublicInfoModal('features');" class="luxury-glass-pill">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Features</span>
+            </a>
+            <a href="/how-it-works/" onclick="event.preventDefault(); openPublicInfoModal('how-it-works');" class="luxury-glass-pill">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+              <span>How It Works</span>
+            </a>
+            <a href="/safety/" onclick="event.preventDefault(); openPublicInfoModal('safety');" class="luxury-glass-pill">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Safety Centre</span>
+            </a>
+            <a href="/privacy-policy/" onclick="event.preventDefault(); openPublicInfoModal('privacy-policy');" class="luxury-glass-pill">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Privacy Policy</span>
+            </a>
+            <a href="/terms-and-conditions/" onclick="event.preventDefault(); openPublicInfoModal('terms-and-conditions');" class="luxury-glass-pill">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Terms of Service</span>
+            </a>
+            <a href="/refund-policy/" class="luxury-glass-pill">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Refund Policy</span>
+            </a>
+            <a href="/community-guidelines/" onclick="event.preventDefault(); openPublicInfoModal('community-guidelines');" class="luxury-glass-pill">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>
+              <span>Community Guidelines</span>
+            </a>
+            <a href="/contact/" onclick="event.preventDefault(); openPublicInfoModal('contact');" class="luxury-glass-pill">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span>Contact &amp; Support</span>
+            </a>
+            <a href="/blog/" onclick="event.preventDefault(); openPublicInfoModal('blog');" class="luxury-glass-pill">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Safety &amp; Dating Blog</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- Persistent Viewport-Anchored User Bottom Navigation Dock -->
+  <div id="user-bottom-nav-dock" class="fixed bottom-0 inset-x-0 z-50 pointer-events-none transition-all duration-200 hidden"></div>
+
+  <!-- Global Modal Host (Dialogs, Invitations, Appeals, etc) -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div id="modal-container" class="bg-surface border border-surface-border rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative transition-all duration-200">
+      <!-- Injected modal content -->
+    </div>
+  </div>
+
+  <!-- Centralized Technical SEO Metadata Manager -->
+  <script src="js/core/seo.js"></script>
+
+  <!-- Supabase JS Client & Realtime Database Adapter -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/core/supabase.js"></script>
+
+  <!-- Cashfree & UPI Payment Gateway Adapter -->
+  <script src="js/core/payment.js"></script>
+
+  <!-- 1. Motion & Animation Engine -->
+  <script src="js/animations/motion.js"></script>
+  <script src="js/animations/cloud-shader.js"></script>
+  <script src="js/animations/crowd-canvas.js"></script>
+
+  <!-- 2. Core State & Storage -->
+  <script src="js/core/state.js"></script>
+
+  <!-- 3. Navigation, Routing & Modals -->
+  <script src="js/core/router.js"></script>
+
+  <!-- 4. User Views: Auth & Onboarding -->
+  <script src="js/views/user/auth.js"></script>
+
+  <!-- 5. User Views: Discovery & Profile Detail -->
+  <script src="js/views/user/explore.js"></script>
+
+  <!-- 6. 20 Indian Avatar Bots & Conversational Engine -->
+  <script src="js/bots/bot-engine.js"></script>
+
+  <!-- 7. User Views: Inbox & Chat Room -->
+  <script src="js/views/user/chats.js"></script>
+
+  <!-- 8. Games Arena, Mode Selector & 2D Runner -->
+  <script src="js/games/games.js"></script>
+
+  <!-- 9. 3D Ludo Royal Three.js Engine (Lazy Loaded on Demand) -->
+  <script src="js/games/ludo3d.js"></script>
+
+  <!-- 9.1. 3D Relic Rush Temple Runner Engine -->
+  <script src="js/games/relic_rush_3d.js"></script>
+
+  <!-- 10. User Views: Settings, Edit Profile, Banned & Appeals -->
+  <script src="js/views/user/settings.js"></script>
+
+  <!-- 11. Admin Console Suite -->
+  <script src="js/views/admin/admin.js"></script>
+
+  <!-- 12. Application Entrypoint & Initializer -->
+  <script src="js/app.js"></script>
+
+  <!-- 13. Service Worker & Low-Data / Offline PWA Controller -->
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+          .then((reg) => {
+            console.log('[PWA] Service Worker active with scope:', reg.scope);
+          })
+          .catch((err) => {
+            console.warn('[PWA] Service Worker registration failed:', err);
+          });
+      });
+    }
+
+    // Network Status Connectivity Monitoring for 2G / Offline Transitions
+    window.addEventListener('offline', () => {
+      if (typeof showToast === 'function') {
+        showToast('Offline Mode Active: Browsing saved data with zero internet.', 'info');
+      }
+    });
+    window.addEventListener('online', () => {
+      if (typeof showToast === 'function') {
+        showToast('Internet Restored: Syncing latest messages and updates.', 'success');
+      }
+    });
+  </script>
+</body>
+</html>

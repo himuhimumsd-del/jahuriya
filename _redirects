@@ -1,0 +1,21 @@
+# Cloudflare Pages Redirects & SPA Fallback Configuration
+/about/                  /about/index.html                 200
+/features/               /features/index.html              200
+/how-it-works/           /how-it-works/index.html          200
+/safety/                 /safety/index.html                200
+/privacy-policy/         /privacy-policy/index.html        200
+/terms-and-conditions/   /terms-and-conditions/index.html  200
+/refund-policy/          /refund-policy/index.html         200
+/community-guidelines/   /community-guidelines/index.html  200
+/contact/                /contact/index.html               200
+/blog/                   /blog/index.html                  200
+
+# App & Dashboard SPA routes
+/app/*                   /index.html                       200
+/explore                 /index.html                       200
+/games                   /index.html                       200
+/chats                   /index.html                       200
+/profile                 /index.html                       200
+/settings                /index.html                       200
+/admin                   /index.html                       200
+
