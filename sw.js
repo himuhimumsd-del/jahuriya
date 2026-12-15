@@ -4,7 +4,7 @@
  * Guarantees instant sub-second loading on 2G, 3G, and spotty mobile networks.
  */
 
-const CACHE_NAME = 'jahuriya-core-v22';
+const CACHE_NAME = 'jahuriya-core-v23';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -109,7 +109,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Static Assets (JS, CSS, Images, Fonts): Cache-First with Background Revalidation
+  // 2. Application JS files: Network-First with Cache Fallback so fixes apply immediately
+  if (url.pathname.endsWith('.js')) {
+    event.respondWith(
+      fetch(req)
+        .then((networkRes) => {
+          if (networkRes && networkRes.ok) {
+            const clone = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return networkRes;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // 3. Other Static Assets (CSS, Images, Fonts): Cache-First with Background Revalidation
   event.respondWith(
     caches.match(req).then((cachedRes) => {
       if (cachedRes) {

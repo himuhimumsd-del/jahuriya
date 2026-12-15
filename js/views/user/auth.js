@@ -630,8 +630,20 @@ function startCrossTabAuthWatcher() {
     }
   };
   const onFocus = () => { tryAutoComplete(); };
+  const onVisibility = () => {
+    if (document.visibilityState === 'visible') tryAutoComplete();
+  };
   window.addEventListener('storage', onStorage);
   window.addEventListener('focus', onFocus);
+  document.addEventListener('visibilitychange', onVisibility);
+
+  const pollTimer = setInterval(() => {
+    if (!document.getElementById('btn-check-email-link')) {
+      if (window._crossTabAuthCleanup) window._crossTabAuthCleanup();
+      return;
+    }
+    tryAutoComplete();
+  }, 1500);
 
   let bc = null;
   if (typeof BroadcastChannel !== 'undefined') {
@@ -640,8 +652,10 @@ function startCrossTabAuthWatcher() {
   }
 
   window._crossTabAuthCleanup = () => {
+    clearInterval(pollTimer);
     window.removeEventListener('storage', onStorage);
     window.removeEventListener('focus', onFocus);
+    document.removeEventListener('visibilitychange', onVisibility);
     if (bc) {
       try { bc.close(); } catch (e) {}
     }
