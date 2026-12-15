@@ -136,11 +136,20 @@ function renderCurrentRoute() {
     if (typeof destroyCloudShader === 'function') destroyCloudShader();
   }
 
-  // Account status guard for user routes
-  const isUserRoute = ['explore', 'profile', 'chats', 'chat', 'settings', 'edit-profile'].includes(currentRoute);
-  if (isUserRoute && state.currentUser && state.currentUser.accountStatus === 'logged_out') {
-    navigateTo('welcome');
-    showToast("Please sign in or create an account to access Jahuriya.", "info");
+  // Account & authentication guard for all protected user/app routes
+  const isUserRoute = ['explore', 'profile', 'chats', 'chat', 'games', 'game-play', 'settings', 'edit-profile', 'profile-setup'].includes(currentRoute);
+  const isAuthed = !!(window.__jahuriyaAuthed || (state.currentUser && state.currentUser.isAuthenticated === true));
+  if (isUserRoute && (!isAuthed || (state.currentUser && state.currentUser.accountStatus === 'logged_out'))) {
+    currentRoute = 'welcome';
+    if (window.history && window.history.replaceState && window.location.protocol !== 'file:') {
+      window.history.replaceState({}, '', '/');
+    }
+    renderWelcomeScreen(root);
+    lucide.createIcons();
+    if (typeof renderPersistentBottomNav === 'function') renderPersistentBottomNav(null);
+    if (typeof showToast === 'function') {
+      showToast("Please sign in to access Jahuriya.", "info");
+    }
     return;
   }
   if (isUserRoute && state.currentUser && state.currentUser.accountStatus === 'banned') {

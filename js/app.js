@@ -58,10 +58,16 @@ async function initApp() {
     else currentRoute = 'welcome';
 
     // Restore Supabase auth session ID if active (including Magic Link / Confirm Link redirects)
+    const PROTECTED_ROUTES = ['explore', 'profile', 'chats', 'chat', 'games', 'game-play', 'settings', 'edit-profile', 'profile-setup', 'banned', 'appeal-submitted'];
     const hasAuthCallback = window.location.hash.includes('access_token=') || window.location.search.includes('code=');
+    let hasActiveSession = false;
+
     if (window.JahuriyaDB && typeof window.JahuriyaDB.getSession === 'function') {
       const session = await window.JahuriyaDB.getSession();
       if (session && session.user && window.state && state.currentUser) {
+        hasActiveSession = true;
+        window.__jahuriyaAuthed = true;
+        state.currentUser.isAuthenticated = true;
         state.currentUser.id = session.user.id;
         if (session.user.email) state.currentUser.email = session.user.email;
 
@@ -87,6 +93,20 @@ async function initApp() {
           }
         }
         saveState();
+      }
+    }
+
+    // Strict Auth Gate: Never allow unauthenticated / shared links to open /app/* directly
+    if (!hasActiveSession) {
+      window.__jahuriyaAuthed = false;
+      if (window.state && state.currentUser) {
+        state.currentUser.isAuthenticated = false;
+      }
+      if (PROTECTED_ROUTES.includes(currentRoute)) {
+        currentRoute = 'welcome';
+        if (window.history && window.history.replaceState && window.location.protocol !== 'file:') {
+          window.history.replaceState({}, '', '/');
+        }
       }
     }
 

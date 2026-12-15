@@ -733,6 +733,8 @@ window.submitEmailOtpVerification = async function () {
 async function completeLogin(phone) {
   closeModal();
   if (phone) state.currentUser.phone = phone;
+  window.__jahuriyaAuthed = true;
+  state.currentUser.isAuthenticated = true;
   state.currentUser.accountStatus = 'active';
 
   // Ensure this phone is in current device registered list
@@ -789,6 +791,8 @@ async function completeLogin(phone) {
 
 function completeRegistration(phone, dob, age) {
   closeModal();
+  window.__jahuriyaAuthed = true;
+  state.currentUser.isAuthenticated = true;
   state.currentUser.phone = phone;
   state.currentUser.dob = dob;
   state.currentUser.age = age;

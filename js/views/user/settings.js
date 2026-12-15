@@ -492,10 +492,17 @@ function renderSettingsScreen(container) {
       }, 1000);
     }
 
-    window.handleUserLogout = function() {
+    window.handleUserLogout = async function() {
       if (window.confirm("Are you sure you want to log out of Jahuriya?")) {
+        window.__jahuriyaAuthed = false;
+        state.currentUser.isAuthenticated = false;
         state.currentUser.accountStatus = 'logged_out';
         saveState();
+        try {
+          if (window.JahuriyaDB && window.JahuriyaDB.client && window.JahuriyaDB.client.auth) {
+            await window.JahuriyaDB.client.auth.signOut();
+          }
+        } catch (e) {}
         showToast("Logged out successfully.", "info");
         navigateTo('welcome');
       }
