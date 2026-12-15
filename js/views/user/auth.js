@@ -1126,12 +1126,20 @@ window.handleUserAvatarUpload = function (event) {
   }
 
   const reader = new FileReader();
-  reader.onload = function (e) {
+  reader.onload = async function (e) {
     const dataUrl = e.target.result;
     state.currentUser.avatar = dataUrl;
     const preview = document.getElementById('avatar-preview');
     if (preview) {
       preview.src = dataUrl;
+    }
+    if (window.JahuriyaDB && typeof window.JahuriyaDB.uploadAvatar === 'function' && state.currentUser.id) {
+      const up = await window.JahuriyaDB.uploadAvatar(state.currentUser.id, file);
+      if (up && up.ok && up.url) {
+        state.currentUser.avatar = up.url;
+        if (preview) preview.src = up.url;
+        if (typeof saveState === 'function') saveState();
+      }
     }
     showToast("Profile photo uploaded!", "success");
   };

@@ -562,6 +562,9 @@ function renderExploreScreen(container, skipRemoteSync = false) {
       };
 
       state.reports.unshift(newReport);
+      if (window.JahuriyaDB && typeof window.JahuriyaDB.submitReport === 'function') {
+        window.JahuriyaDB.submitReport({ ...newReport, reporterId: state.currentUser.id });
+      }
       logAdminActivity('User Reported Submitted', `${reportedName} by ${state.currentUser.name}`);
       saveState();
       closeModal();

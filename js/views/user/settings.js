@@ -456,6 +456,9 @@ function renderSettingsScreen(container) {
 
       state.currentUser.appeal = appeal;
       state.banAppeals.unshift(appeal);
+      if (window.JahuriyaDB && typeof window.JahuriyaDB.submitBanAppeal === 'function') {
+        window.JahuriyaDB.submitBanAppeal(appeal);
+      }
       logAdminActivity('Ban Appeal Submitted', `${state.currentUser.name} (Ref: ${appeal.id})`);
       saveState();
 

@@ -362,6 +362,49 @@
     }
   }
 
+  // Submit moderation report to Supabase
+  async function submitReport(report) {
+    if (!client || !report) return { ok: false };
+    try {
+      const { error } = await client.from('reports').insert({
+        id: report.id,
+        reporter_id: report.reporterId || 'anonymous',
+        reporter_name: report.reporterName || 'Member',
+        reported_id: report.reportedId,
+        reported_name: report.reportedName || 'Member',
+        category: report.category,
+        detail: report.detail || '',
+        status: report.status || 'Pending'
+      });
+      if (error) throw error;
+      return { ok: true };
+    } catch (e) {
+      console.warn('Supabase submitReport error:', e);
+      return { ok: false, error: e.message };
+    }
+  }
+
+  // Submit ban appeal to Supabase
+  async function submitBanAppeal(appeal) {
+    if (!client || !appeal) return { ok: false };
+    try {
+      const { error } = await client.from('ban_appeals').insert({
+        id: appeal.id,
+        user_id: appeal.userId,
+        user_name: appeal.userName || 'Member',
+        message: appeal.message,
+        status: appeal.status || 'pending',
+        fee: appeal.fee || 99,
+        paid: !!appeal.paid
+      });
+      if (error) throw error;
+      return { ok: true };
+    } catch (e) {
+      console.warn('Supabase submitBanAppeal error:', e);
+      return { ok: false, error: e.message };
+    }
+  }
+
   window.JahuriyaDB = {
     init: initClient,
     syncUserProfile,
@@ -380,7 +423,9 @@
     signOut,
     sendEmailOtp,
     verifyEmailOtp,
-    uploadAvatar
+    uploadAvatar,
+    submitReport,
+    submitBanAppeal
   };
 
   // Auto-init client
