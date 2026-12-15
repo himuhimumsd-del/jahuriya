@@ -190,7 +190,8 @@ function renderChatRoomScreen(container, userId, skipRemoteFetch = false) {
       const isTyping = !!activeTypingUsers[userId];
 
       container.innerHTML = `
-        <div class="flex-1 min-h-0 h-full flex flex-col max-w-2xl w-full mx-auto bg-surface-lilac overflow-hidden">
+        <div class="fixed inset-0 z-30 bg-surface-lilac flex justify-center overflow-hidden">
+          <div class="flex-1 min-h-0 h-full flex flex-col max-w-2xl w-full bg-surface-lilac overflow-hidden">
           <!-- Chat Header -->
           <div class="shrink-0 p-3 sm:p-3.5 bg-surface border-b border-surface-border flex items-center justify-between gap-2 z-20 shadow-sm">
             <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
@@ -275,6 +276,7 @@ function renderChatRoomScreen(container, userId, skipRemoteFetch = false) {
               <i data-lucide="send" class="w-4 h-4"></i>
             </button>
           </form>
+          </div>
         </div>
       `;
 
