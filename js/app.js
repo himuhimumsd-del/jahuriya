@@ -59,15 +59,44 @@ async function initApp() {
 
     // Restore Supabase auth session ID if active (including Magic Link / Confirm Link redirects)
     const PROTECTED_ROUTES = ['explore', 'profile', 'chats', 'chat', 'games', 'game-play', 'settings', 'edit-profile', 'profile-setup', 'banned', 'appeal-submitted'];
-    const hasAuthCallback = window.location.hash.includes('access_token=') || window.location.search.includes('code=');
+    const hasAuthCallback =
+      window.location.hash.includes('access_token=') ||
+      window.location.hash.includes('type=magiclink') ||
+      window.location.hash.includes('type=signup') ||
+      window.location.search.includes('code=');
     let hasActiveSession = false;
 
     if (window.JahuriyaDB && typeof window.JahuriyaDB.getSession === 'function') {
-      const session = await window.JahuriyaDB.getSession();
+      let session = await window.JahuriyaDB.getSession();
+
+      // If redirected from email link, wait briefly for supabase-js to finish parsing URL hash/code
+      if ((!session || !session.user) && hasAuthCallback && window.JahuriyaDB.client && window.JahuriyaDB.client.auth) {
+        session = await new Promise((resolve) => {
+          let settled = false;
+          const finish = (s) => {
+            if (settled) return;
+            settled = true;
+            resolve(s || null);
+          };
+          const { data: sub } = window.JahuriyaDB.client.auth.onAuthStateChange((_event, nextSession) => {
+            if (nextSession && nextSession.user) {
+              if (sub && sub.subscription) sub.subscription.unsubscribe();
+              finish(nextSession);
+            }
+          });
+          setTimeout(async () => {
+            if (sub && sub.subscription) sub.subscription.unsubscribe();
+            const fallback = await window.JahuriyaDB.getSession();
+            finish(fallback);
+          }, 2200);
+        });
+      }
+
       if (session && session.user && window.state && state.currentUser) {
         hasActiveSession = true;
         window.__jahuriyaAuthed = true;
         state.currentUser.isAuthenticated = true;
+        state.currentUser.accountStatus = 'active';
         state.currentUser.id = session.user.id;
         if (session.user.email) state.currentUser.email = session.user.email;
 
@@ -88,6 +117,14 @@ async function initApp() {
           if (window.history && window.history.replaceState) {
             window.history.replaceState({}, '', hasProfile ? '/app/explore/' : '/profile-setup/');
           }
+          try {
+            localStorage.setItem('jahuriya_auth_verified_at', String(Date.now()));
+            if (typeof BroadcastChannel !== 'undefined') {
+              const bc = new BroadcastChannel('jahuriya_auth');
+              bc.postMessage({ type: 'VERIFIED', userId: session.user.id });
+              bc.close();
+            }
+          } catch (e) {}
           if (typeof showToast === 'function') {
             showToast(hasProfile ? 'Email verified! Welcome to Jahuriya.' : 'Email verified! Complete your profile.', 'success');
           }

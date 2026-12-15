@@ -602,7 +602,55 @@ async function triggerEmailOtpFlow(payload) {
   openEmailOtpModal(payload);
 }
 
+function startCrossTabAuthWatcher() {
+  if (window._crossTabAuthCleanup) {
+    window._crossTabAuthCleanup();
+  }
+  const tryAutoComplete = async () => {
+    if (!window._pendingAuthPayload || !window.JahuriyaDB || typeof window.JahuriyaDB.getSession !== 'function') return;
+    if (!document.getElementById('btn-check-email-link')) return;
+    const session = await window.JahuriyaDB.getSession();
+    if (session && session.user) {
+      const payload = window._pendingAuthPayload;
+      window._pendingAuthPayload = null;
+      if (window._crossTabAuthCleanup) window._crossTabAuthCleanup();
+      state.currentUser.email = payload.email;
+      state.currentUser.id = session.user.id;
+      if (payload.mode === 'login') {
+        completeLogin(payload.phone);
+      } else {
+        completeRegistration(payload.phone, payload.dob, payload.age);
+      }
+    }
+  };
+
+  const onStorage = (e) => {
+    if (!e || !e.key || e.key.includes('auth-token') || e.key === 'jahuriya_auth_verified_at') {
+      tryAutoComplete();
+    }
+  };
+  const onFocus = () => { tryAutoComplete(); };
+  window.addEventListener('storage', onStorage);
+  window.addEventListener('focus', onFocus);
+
+  let bc = null;
+  if (typeof BroadcastChannel !== 'undefined') {
+    bc = new BroadcastChannel('jahuriya_auth');
+    bc.onmessage = () => { tryAutoComplete(); };
+  }
+
+  window._crossTabAuthCleanup = () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener('focus', onFocus);
+    if (bc) {
+      try { bc.close(); } catch (e) {}
+    }
+    window._crossTabAuthCleanup = null;
+  };
+}
+
 function openEmailOtpModal(payload) {
+  startCrossTabAuthWatcher();
   openModal(`
         <div class="space-y-4">
           <div class="text-center">
