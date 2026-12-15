@@ -4,7 +4,7 @@
  * Guarantees instant sub-second loading on 2G, 3G, and spotty mobile networks.
  */
 
-const CACHE_NAME = 'jahuriya-core-v23';
+const CACHE_NAME = 'jahuriya-core-v24';
 
 const PRECACHE_ASSETS = [
   '/',

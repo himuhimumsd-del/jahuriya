@@ -608,7 +608,7 @@ function startCrossTabAuthWatcher() {
   }
   const tryAutoComplete = async () => {
     if (!window._pendingAuthPayload || !window.JahuriyaDB || typeof window.JahuriyaDB.getSession !== 'function') return;
-    if (!document.getElementById('btn-check-email-link')) return;
+    if (!document.getElementById('email-magic-waiting')) return;
     const session = await window.JahuriyaDB.getSession();
     if (session && session.user) {
       const payload = window._pendingAuthPayload;
@@ -638,7 +638,7 @@ function startCrossTabAuthWatcher() {
   document.addEventListener('visibilitychange', onVisibility);
 
   const pollTimer = setInterval(() => {
-    if (!document.getElementById('btn-check-email-link')) {
+    if (!document.getElementById('email-magic-waiting')) {
       if (window._crossTabAuthCleanup) window._crossTabAuthCleanup();
       return;
     }
@@ -666,28 +666,22 @@ function startCrossTabAuthWatcher() {
 function openEmailOtpModal(payload) {
   startCrossTabAuthWatcher();
   openModal(`
-        <div class="space-y-4">
-          <div class="text-center">
-            <div class="w-10 h-10 rounded-2xl bg-vyra-selected border border-[#E0CFDF] text-ruby flex items-center justify-center mx-auto mb-2">
-              <i data-lucide="mail-check" class="w-5 h-5"></i>
-            </div>
+        <div id="email-magic-waiting" class="space-y-4 py-1 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-vyra-selected border border-[#E0CFDF] text-ruby flex items-center justify-center mx-auto">
+            <i data-lucide="mail-check" class="w-6 h-6"></i>
+          </div>
+          <div>
             <h3 class="text-lg font-bold text-ivory">Check Your Email</h3>
-            <p class="text-xs text-muted mt-1">
-              We sent a login link to <strong>${payload.email}</strong>. Click the link in your email to sign in automatically (or enter a 6-digit code if shown).
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">
+              We sent a sign-in link to <strong class="text-ivory">${payload.email}</strong>.<br>
+              Click the link in your inbox and you'll be logged in automatically.
             </p>
           </div>
-          <button type="button" id="btn-check-email-link" onclick="checkEmailLinkVerified()" class="w-full py-3.5 rounded-2xl bg-gradient-ruby text-white font-semibold text-sm shadow-ruby active:scale-[0.98]">
-            I Clicked the Link in Email &rarr; Continue
-          </button>
-          <p id="email-modal-status" class="text-xs text-center text-vyra-danger font-medium hidden"></p>
-          <div class="pt-1 border-t border-surface-border space-y-2">
-            <input type="text" id="email-otp-code" maxlength="6" inputmode="numeric" placeholder="Optional 6-digit OTP"
-              class="w-full h-11 text-center text-base font-bold tracking-[0.3em] bg-surface-secondary border border-surface-border rounded-xl text-ivory focus:outline-none focus:border-ruby">
-            <button id="btn-verify-email-otp" onclick="submitEmailOtpVerification()" class="w-full py-2.5 rounded-xl bg-surface-secondary border border-surface-border text-ivory font-semibold text-xs hover:border-ruby transition">
-              Verify 6-Digit Code Instead
-            </button>
+          <div class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-surface-secondary border border-surface-border text-xs text-muted">
+            <span class="w-2 h-2 rounded-full bg-ruby animate-ping"></span>
+            <span>Waiting for link click...</span>
           </div>
-          <button type="button" id="btn-resend-email-otp" onclick="resendPendingEmailOtp()" class="w-full py-1.5 text-xs text-muted hover:text-ivory transition">
+          <button type="button" id="btn-resend-email-otp" onclick="resendPendingEmailOtp()" class="w-full py-2 text-xs font-medium text-ruby hover:underline transition">
             Didn't receive email? Resend
           </button>
         </div>
