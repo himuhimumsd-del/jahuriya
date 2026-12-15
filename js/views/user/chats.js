@@ -190,21 +190,21 @@ function renderChatRoomScreen(container, userId, skipRemoteFetch = false) {
       const isTyping = !!activeTypingUsers[userId];
 
       container.innerHTML = `
-        <div class="flex-1 flex flex-col h-[calc(100vh-45px)] max-w-2xl w-full mx-auto bg-surface-lilac">
+        <div class="flex-1 min-h-0 h-full flex flex-col max-w-2xl w-full mx-auto bg-surface-lilac overflow-hidden">
           <!-- Chat Header -->
-          <div class="p-3.5 bg-surface border-b border-surface-border flex items-center justify-between z-20 shadow-sm">
-            <div class="flex items-center gap-3">
-              <button onclick="navigateTo('chats')" class="p-2 rounded-xl bg-surface-secondary text-muted hover:text-ivory transition">
+          <div class="shrink-0 p-3 sm:p-3.5 bg-surface border-b border-surface-border flex items-center justify-between gap-2 z-20 shadow-sm">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+              <button onclick="navigateTo('chats')" class="p-2 rounded-xl bg-surface-secondary text-muted hover:text-ivory transition shrink-0">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
               </button>
-              <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('profile', { id: '${otherUser.id}' })">
-                <div class="relative">
-                  <img src="${otherUser.avatar}" alt="${otherUser.name}" class="w-10 h-10 rounded-xl object-cover">
+              <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer min-w-0 flex-1" onclick="navigateTo('profile', { id: '${otherUser.id}' })">
+                <div class="relative shrink-0">
+                  <img src="${otherUser.avatar}" alt="${otherUser.name}" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover">
                   ${otherUser.isOnline ? `<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-400 border border-surface"></span>` : ''}
                 </div>
-                <div>
-                  <h3 class="text-sm font-bold text-ivory leading-tight">${esc(otherUser.name)}, ${otherUser.age}</h3>
-                  <span id="chat-header-status" class="text-[10px] ${isTyping ? 'text-ruby font-semibold animate-pulse' : 'text-muted'} flex items-center gap-1">
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-xs sm:text-sm font-bold text-ivory leading-tight truncate">${esc(otherUser.name)}, ${otherUser.age}</h3>
+                  <span id="chat-header-status" class="text-[10px] ${isTyping ? 'text-ruby font-semibold animate-pulse' : 'text-muted'} block truncate">
                     ${isTyping ? 'typing...' : `${esc(otherUser.city)} • ${esc(otherUser.vibe || 'Online')}`}
                   </span>
                 </div>
@@ -212,20 +212,21 @@ function renderChatRoomScreen(container, userId, skipRemoteFetch = false) {
             </div>
 
             <!-- Top Actions: Invite to Game & Chat Menu -->
-            <div class="flex items-center gap-2">
-              <button onclick="openGameInviteModal('${otherUser.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-ruby text-white font-semibold text-xs shadow-ruby flex items-center gap-1.5 hover:opacity-95 transition">
-                <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>
-                <span>Invite to Game</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button onclick="openGameInviteModal('${otherUser.id}')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-ruby text-white font-semibold text-[11px] sm:text-xs shadow-ruby flex items-center gap-1.5 hover:opacity-95 transition whitespace-nowrap shrink-0">
+                <i data-lucide="gamepad-2" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="hidden min-[380px]:inline">Invite to Game</span>
+                <span class="min-[380px]:hidden">Play</span>
               </button>
 
-              <button onclick="openChatOptions('${otherUser.id}')" class="p-2 rounded-xl bg-surface-secondary text-muted hover:text-ivory transition">
+              <button onclick="openChatOptions('${otherUser.id}')" class="p-2 rounded-xl bg-surface-secondary text-muted hover:text-ivory transition shrink-0">
                 <i data-lucide="more-vertical" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
 
           <!-- Message History Area -->
-          <div id="messages-scroller" class="flex-1 overflow-y-auto p-4 space-y-3">
+          <div id="messages-scroller" class="flex-1 min-h-0 overflow-y-auto overscroll-y-contain p-3 sm:p-4 space-y-3">
             <div class="text-center my-2">
               <span class="px-3 py-1 rounded-full bg-surface-secondary text-[10px] text-muted border border-surface-border">
                 ${esc(otherUser.name)} (${esc(otherUser.vibe || 'Verified')}) • Text-only room
@@ -257,7 +258,7 @@ function renderChatRoomScreen(container, userId, skipRemoteFetch = false) {
           </div>
 
           <!-- Quick Hinglish Conversation Chips -->
-          <div class="px-3 pt-2 bg-surface border-t border-surface-border flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div class="shrink-0 px-3 pt-2 bg-surface border-t border-surface-border flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button type="button" onclick="sendQuickChip('${otherUser.id}', 'Hii! Kaise ho?')" class="px-2.5 py-1 rounded-full bg-surface-secondary hover:bg-vyra-selected text-[11px] text-muted hover:text-ruby border border-surface-border shrink-0 transition">Hii! Kaise ho?</button>
             <button type="button" onclick="sendQuickChip('${otherUser.id}', 'Abhi kya kar rahe ho?')" class="px-2.5 py-1 rounded-full bg-surface-secondary hover:bg-vyra-selected text-[11px] text-muted hover:text-ruby border border-surface-border shrink-0 transition">Kya kar rahe ho?</button>
             <button type="button" onclick="sendQuickChip('${otherUser.id}', 'Khane me kya pasand hai tumhe?')" class="px-2.5 py-1 rounded-full bg-surface-secondary hover:bg-vyra-selected text-[11px] text-muted hover:text-ruby border border-surface-border shrink-0 transition">Khana &amp; Chai?</button>
@@ -267,10 +268,10 @@ function renderChatRoomScreen(container, userId, skipRemoteFetch = false) {
           </div>
 
           <!-- Composer Bar -->
-          <form onsubmit="handleSendMessage(event, '${otherUser.id}')" class="p-3 bg-surface flex items-center gap-2">
+          <form onsubmit="handleSendMessage(event, '${otherUser.id}')" class="shrink-0 p-2.5 sm:p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-surface flex items-center gap-2">
             <input type="text" id="chat-input" placeholder="Message ${otherUser.name} in Hinglish..." autocomplete="off"
-              class="flex-1 bg-surface-secondary border border-surface-border rounded-xl px-4 py-2.5 text-xs text-ivory focus:outline-none focus:border-ruby transition">
-            <button type="submit" class="p-2.5 rounded-xl bg-gradient-ruby text-white shadow-ruby hover:opacity-95 transition flex items-center justify-center">
+              class="flex-1 min-w-0 bg-surface-secondary border border-surface-border rounded-xl px-3.5 sm:px-4 py-2.5 text-xs text-ivory focus:outline-none focus:border-ruby transition">
+            <button type="submit" class="p-2.5 rounded-xl bg-gradient-ruby text-white shadow-ruby hover:opacity-95 transition flex items-center justify-center shrink-0">
               <i data-lucide="send" class="w-4 h-4"></i>
             </button>
           </form>

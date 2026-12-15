@@ -50,46 +50,46 @@ function renderLudo3DFullscreen(container, mode, context) {
 
           <!-- Smartphone-Optimized Top Header Bar -->
           <header class="fixed top-[44px] left-0 right-0 z-20 px-2 pt-1.5 pb-1 sm:px-4 sm:py-2.5 flex flex-col gap-1 pointer-events-none">
-            <div class="flex items-center justify-between gap-1.5 w-full">
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 w-full">
               <!-- Brand & Mode Badge with Back Action -->
-              <div class="glass-panel rounded-2xl px-2.5 py-1 sm:px-3 sm:py-1.5 flex items-center gap-2 pointer-events-auto shrink-0 shadow-card">
-                <button id="btn-exit-ludo" class="p-1.5 rounded-xl bg-surface-secondary text-muted hover:text-ivory transition mr-0.5" title="Exit to Me Too">
+              <div class="glass-panel rounded-2xl px-2 py-1 sm:px-3 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0 shadow-card">
+                <button id="btn-exit-ludo" class="p-1.5 rounded-xl bg-surface-secondary text-muted hover:text-ivory transition" title="Exit to Me Too">
                   <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 </button>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-ruby flex items-center justify-center shadow-ruby font-black text-white text-xs sm:text-sm tracking-tight">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-xl bg-gradient-ruby flex items-center justify-center shadow-ruby font-black text-white text-[10px] sm:text-sm tracking-tight">
                   3D
                 </div>
                 <div>
-                  <div class="flex items-center gap-1.5">
-                    <h1 class="text-[11px] sm:text-sm font-extrabold tracking-tight text-ivory leading-none">LUDO ROYAL</h1>
-                    <span id="header-mode-badge" class="text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-vyra-selected text-ruby border border-[#E0CFDF]">4P Classic</span>
+                  <div class="flex items-center gap-1">
+                    <h1 class="text-[10px] sm:text-sm font-extrabold tracking-tight text-ivory leading-none whitespace-nowrap">LUDO ROYAL</h1>
+                    <span id="header-mode-badge" class="hidden min-[400px]:inline text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-vyra-selected text-ruby border border-[#E0CFDF] whitespace-nowrap">4P Classic</span>
                   </div>
                   <p id="header-subtitle" class="text-[10px] text-muted hidden md:block mt-0.5">Drone View + Follow Cam • Walking 3D Avatars • Realistic Board</p>
                 </div>
               </div>
 
               <!-- Center Toast / Event Feed -->
-              <div id="status-banner" class="glass-panel rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-ivory border-ruby-glow shadow-card transition-all duration-300 pointer-events-auto truncate max-w-[42vw] sm:max-w-md text-center">
+              <div id="status-banner" class="hidden sm:block glass-panel rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-ivory border-ruby-glow shadow-card transition-all duration-300 pointer-events-auto truncate max-w-md text-center">
                 Welcome to Ludo 3D! Roll a 6 to launch your avatar.
               </div>
 
               <!-- Action Controls -->
               <div class="glass-panel rounded-2xl p-1 flex items-center gap-0.5 sm:gap-1 pointer-events-auto shrink-0">
-                <button id="btn-camera-view" type="button" title="Switch Drone Camera View" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-ivory hover:bg-surface-secondary active:scale-95 transition flex items-center gap-1">
+                <button id="btn-camera-view" type="button" title="Switch Drone Camera View" class="px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-ivory hover:bg-surface-secondary active:scale-95 transition flex items-center gap-1">
                   <i data-lucide="video" class="w-3.5 h-3.5 text-ruby-vivid shrink-0"></i>
                   <span id="camera-label" class="hidden sm:inline">Drone 3D</span>
                 </button>
-                <button id="btn-speed" type="button" title="Toggle Animation Speed" class="px-2 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-ruby hover:bg-surface-secondary active:scale-95 transition">
+                <button id="btn-speed" type="button" title="Toggle Animation Speed" class="px-1.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-ruby hover:bg-surface-secondary active:scale-95 transition">
                   1x
                 </button>
                 <button id="btn-sound" type="button" title="Toggle Sound Effects" class="p-1 sm:p-1.5 rounded-xl text-ivory hover:bg-surface-secondary active:scale-95 transition" aria-label="Toggle Sound">
                   <i data-lucide="volume-2" id="icon-sound-on" class="w-4 h-4 text-ruby"></i>
                   <i data-lucide="volume-x" id="icon-sound-off" class="w-4 h-4 text-muted hidden"></i>
                 </button>
-                <button id="btn-rules" type="button" title="Game Rules" class="px-2 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-muted hover:text-ivory hover:bg-surface-secondary active:scale-95 transition">
+                <button id="btn-rules" type="button" title="Game Rules" class="px-1.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-muted hover:text-ivory hover:bg-surface-secondary active:scale-95 transition">
                   Rules
                 </button>
-                <button id="btn-open-setup" type="button" class="px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-gradient-ruby text-white hover:opacity-95 active:scale-95 transition shadow-ruby-sm">
+                <button id="btn-open-setup" type="button" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-gradient-ruby text-white hover:opacity-95 active:scale-95 transition shadow-ruby-sm">
                   Config
                 </button>
               </div>

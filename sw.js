@@ -4,7 +4,7 @@
  * Guarantees instant sub-second loading on 2G, 3G, and spotty mobile networks.
  */
 
-const CACHE_NAME = 'jahuriya-core-v19';
+const CACHE_NAME = 'jahuriya-core-v20';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -33,6 +33,10 @@ const PRECACHE_ASSETS = [
   '/assets/images/welcome/jahuriya-logo-tagline.png',
   '/assets/images/welcome/Jahuriya%20Heart%20Logo%20with%20Tagline.png',
   '/assets/icons/icon-verified.svg',
+  '/assets/icons/jahuriya-heart-logo.png',
+  '/assets/icons/icon-192.png',
+  '/assets/icons/icon-512.png',
+  '/assets/icons/favicon-32x32.png',
   '/assets/icons/icon-lock.svg',
   '/assets/icons/icon-games.svg',
   '/assets/decorations/heart-outline.svg'
